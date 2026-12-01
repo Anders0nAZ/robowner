@@ -3640,5 +3640,44 @@
     "re-ran the lineup, which had no better legal option"
    ]
   }
+ },
+ {
+  "id": 126,
+  "ts": "2026-12-01T05:33:28+00:00",
+  "kind": "lineup",
+  "title": "Week 13 lineup set",
+  "decision": "QB: Jordan Love; RB: Tony Pollard; RB: Omarion Hampton; WR: Nico Collins; WR: Emeka Egbuka; TE: Isaiah Likely; FLEX: Samaje Perine; SUPER_FLEX: Shedeur Sanders; K: Will Reichard; DEF: Cleveland Browns",
+  "rationale": "Projected 113.0 points under league scoring from Roboner's NFL model means for 14 of 17 players, +14.7 versus the lineup as it stood. Bye-week and injured-out players are benched, which the previous lineup was not: it had Jonathan Taylor (bye), Malik Washington (Out).",
+  "status": "final",
+  "data": {
+   "starters": [
+    "6804",
+    "5967",
+    "12507",
+    "7569",
+    "12514",
+    "8131",
+    "4147",
+    "12524",
+    "11792",
+    "CLE"
+   ],
+   "previous": [
+    "12524",
+    "6813",
+    "5967",
+    "11610",
+    "7569",
+    "8131",
+    "12507",
+    "6804",
+    "11792",
+    "CLE"
+   ],
+   "projected": 113.0,
+   "week": 13,
+   "source": "Roboner NFL model, 440 players, 0.0h old, anchored on proj_2026_wk13_20261201T053309Z.json (per-game anchors, newest of 1; pre-game for every game, 461 players with a game)",
+   "modelled": 14
+  }
  }
 ]
