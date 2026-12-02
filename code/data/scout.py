@@ -51,7 +51,7 @@ import json
 import re
 import tempfile
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -60,6 +60,10 @@ from robo import sleeper_read as api
 
 NEWS_LIMIT = 8
 VERDICTS = DATA / "news_verdicts.json"
+TIMING_PROVENANCE = ("out_for_season", "timing_reported_at", "timing_sentence",
+                     "timing_subject_id")
+TIMING_FIELDS = ("return_week", "return_week_min", "return_week_max", "return_basis",
+                 "timing_actionable", *TIMING_PROVENANCE)
 
 # Bench value is multiplied by this much at the extremes. Deliberately modest:
 # a model reading a paragraph is one input among projections, role and the
@@ -599,6 +603,18 @@ def judge(bundles: list[dict], model: str = LOCAL_MODEL,
     return out
 
 
+def _news_timestamp(value) -> float:
+    if isinstance(value, (int, float)):
+        return float(value) / 1000 if float(value) > 10_000_000_000 else float(value)
+    try:
+        return parsedate_to_datetime(str(value)).timestamp()
+    except Exception:
+        try:
+            return datetime.fromisoformat(str(value).replace("Z", "+00:00")).timestamp()
+        except Exception:
+            return 0.0
+
+
 def write_verdicts(verdicts: list[dict], model: str,
                    bundles: list[dict] | None = None,
                    reuse: dict | None = None) -> dict:
@@ -617,18 +633,25 @@ def write_verdicts(verdicts: list[dict], model: str,
     """
     fps = {b["player_id"]: fingerprint(b) for b in (bundles or [])}
     now = time.time()
+    prior = load_verdicts().get("verdicts") or {}
     fresh = {}
     for v in verdicts:
         v = dict(v)
-        v["fingerprint"] = fps.get(v["player_id"], "")
+        pid = v["player_id"]
+        old = prior.get(pid) or {}
+        for field in TIMING_PROVENANCE:
+            v.pop(field, None)
+        # Advisory judgements update the prose. The deterministic timing
+        # writers own replacement and clearing of a season-ending absence.
+        if old.get("out_for_season") is True:
+            v.update({field: old.get(field) for field in TIMING_FIELDS})
+        v["fingerprint"] = fps.get(pid, "")
         v["judged_at"] = now
-        fresh[v["player_id"]] = v
+        fresh[pid] = v
     # A failed batch is not evidence that its old verdict stopped being true.
-    # Start from the complete prior file, then overlay explicit reuse and fresh
-    # successes. This also leaves failed fingerprints stale so they retry.
-    merged = dict((load_verdicts().get("verdicts") or {}))
-    merged.update(reuse or {})
-    merged.update(fresh)
+    # Keep the latest stored rows ahead of older reuse snapshots. Fresh
+    # successes replace only their own rows and failed batches remain retryable.
+    merged = {**(reuse or {}), **prior, **fresh}
     out = {"model": model, "written": now,
            "written_iso": time.strftime("%Y-%m-%d %H:%M:%S"),
            "judged_now": len(fresh), "reused": len(reuse or {}),
@@ -736,9 +759,28 @@ def backfill_history(events_dir: Path | None = None) -> int:
 
 def load_verdicts() -> dict:
     try:
-        return json.loads(VERDICTS.read_text(encoding="utf-8"))
+        document = json.loads(VERDICTS.read_text(encoding="utf-8"))
     except Exception:
         return {}
+    if not isinstance(document, dict):
+        return {}
+    verdicts = document.get("verdicts") or {}
+    if not isinstance(verdicts, dict):
+        return {}
+    # The previous NFL season can run into February of this calendar year.
+    year = int(season.SEASON)
+    season_start = datetime(year, 3, 1, tzinfo=timezone.utc).timestamp()
+    season_end = datetime(year + 1, 3, 1, tzinfo=timezone.utc).timestamp()
+    for pid, verdict in verdicts.items():
+        if not isinstance(verdict, dict) or not verdict.get("out_for_season"):
+            continue
+        reported = _news_timestamp(verdict.get("timing_reported_at"))
+        if (verdict.get("out_for_season") is True and verdict.get("timing_actionable") is True
+                and verdict.get("timing_subject_id") == pid
+                and season_start <= reported < season_end):
+            continue
+        verdict.update(dict.fromkeys(TIMING_FIELDS))
+    return document
 
 
 # ------------------------------------------------------------------- readers
@@ -792,18 +834,6 @@ def timing_bounds(news: list[dict], current_week: int,
     """
     full = (subject_name or "").strip().lower()
     surname = full.split()[-1] if full else ""
-
-    def published_at(item: dict) -> float:
-        value = item.get("published")
-        if isinstance(value, (int, float)):
-            return float(value) / 1000 if float(value) > 10_000_000_000 else float(value)
-        try:
-            return parsedate_to_datetime(str(value)).timestamp()
-        except Exception:
-            try:
-                return datetime.fromisoformat(str(value).replace("Z", "+00:00")).timestamp()
-            except Exception:
-                return 0.0
 
     def attributed(sentence: str, item: dict) -> bool:
         if not full:
@@ -888,7 +918,7 @@ def timing_bounds(news: list[dict], current_week: int,
         return None
     # The newest attributable item wins. Multiple timing phrases in the same
     # item resolve conservatively to the longer absence.
-    matches.sort(key=lambda x: (published_at(x[2]), x[1], x[0]))
+    matches.sort(key=lambda x: (_news_timestamp(x[2].get("published")), x[1], x[0]))
     lo, hi, basis_item, sentence = matches[-1]
     if floor_week is not None:
         lo, hi = max(lo, floor_week), max(hi, floor_week)

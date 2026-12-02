@@ -17,7 +17,7 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
-from robo import LEAGUE_ID_2026, injuries, lineup, model_proj, season, sleeper_read, ui, ui_player_card
+from robo import LEAGUE_ID_2026, injuries, lineup, model_proj, scout, season, sleeper_read, ui, ui_player_card
 
 st.title("⚖️ Lineups & Start/Sit Audit")
 ui.gate_banner(st)
@@ -68,14 +68,7 @@ def _solve_lineup(week: int) -> dict[str, Any]:
 
 @st.cache_data(ttl=300, show_spinner=False)
 def _load_scout_verdict(pid: str) -> dict[str, Any]:
-    path = Path("data/news_verdicts.json")
-    if not path.is_file():
-        return {}
-    try:
-        d = json.loads(path.read_text(encoding="utf-8"))
-        return (d.get("verdicts") or {}).get(str(pid)) or {}
-    except Exception:
-        return {}
+    return (scout.load_verdicts().get("verdicts") or {}).get(str(pid)) or {}
 
 
 @st.cache_data(ttl=60, show_spinner="Running shadow comparison...")
@@ -253,9 +246,9 @@ if reserve_ids:
         verdict = _load_scout_verdict(pid)
         floor_wk = injuries.floor_week(pid)
         out_of_season = injuries.out_for_season(pid) or verdict.get("out_for_season")
-        ret_wk = verdict.get("return_week")
-        ret_min = verdict.get("return_week_min")
-        ret_max = verdict.get("return_week_max")
+        ret_wk = None if out_of_season else verdict.get("return_week")
+        ret_min = None if out_of_season else verdict.get("return_week_min")
+        ret_max = None if out_of_season else verdict.get("return_week_max")
 
         if out_of_season:
             avail_status = "❌ Out for Season"
@@ -304,6 +297,10 @@ if reserve_ids:
             "prognosis": prognosis_snippet,
             "player_id": pid,
             "verdict": verdict,
+            "out_for_season": out_of_season,
+            "return_week": ret_wk,
+            "return_week_min": ret_min,
+            "return_week_max": ret_max,
             "espn_row": espn_r,
             "injury_notes": p.get("injury_notes"),
         })
@@ -343,9 +340,10 @@ if reserve_ids:
                     )
                     st.write(v.get("reason"))
                     t_cols = st.columns(3)
-                    t_cols[0].metric("Target Week", v.get("return_week") or "—")
-                    t_cols[1].metric("Week Window", f"Wk {v.get('return_week_min')}–{v.get('return_week_max')}" if v.get("return_week_min") else "—")
-                    t_cols[2].metric("Out for Season", "Yes" if v.get("out_for_season") else "No")
+                    t_cols[0].metric("Target Week", r["return_week"] or "—")
+                    window = f"Wk {r['return_week_min']}–{r['return_week_max']}" if r["return_week_min"] else "—"
+                    t_cols[1].metric("Week Window", window)
+                    t_cols[2].metric("Out for Season", "Yes" if r["out_for_season"] else "No")
                 else:
                     st.caption("No scout verdict recorded in news_verdicts.json.")
             with col_d2:

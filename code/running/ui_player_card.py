@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from robo import DATA, season, ui
+from robo import DATA, injuries, scout, season, ui
 
 
 # ---------------------------------------------------------------- Data Loaders
@@ -145,14 +145,7 @@ def _load_drop_metrics(pid: str, week: int | None = None) -> dict[str, Any]:
 
 @st.cache_data(ttl=600, show_spinner=False)
 def _load_scout_verdict(pid: str) -> dict[str, Any]:
-    path = DATA / "news_verdicts.json"
-    if not path.is_file():
-        return {}
-    try:
-        d = json.loads(path.read_text(encoding="utf-8"))
-        return (d.get("verdicts") or {}).get(str(pid)) or {}
-    except Exception:
-        return {}
+    return (scout.load_verdicts().get("verdicts") or {}).get(str(pid)) or {}
 
 
 @st.cache_data(ttl=300, show_spinner=False)
@@ -471,10 +464,11 @@ def render_player_card(player_id: str, week: int | None = None) -> None:
             )
             st.write(verdict.get("reason", ""))
             b_cols = st.columns(4)
-            b_cols[0].metric("Return Week Min", verdict.get("return_week_min") or "—")
-            b_cols[1].metric("Return Week Max", verdict.get("return_week_max") or "—")
+            out_for_season = injuries.out_for_season(pid) or verdict.get("out_for_season")
+            b_cols[0].metric("Return Week Min", "—" if out_for_season else verdict.get("return_week_min") or "—")
+            b_cols[1].metric("Return Week Max", "—" if out_for_season else verdict.get("return_week_max") or "—")
             b_cols[2].metric("Return Basis", verdict.get("return_basis") or "—")
-            b_cols[3].metric("Out for Season", "Yes" if verdict.get("out_for_season") else "No")
+            b_cols[3].metric("Out for Season", "Yes" if out_for_season else "No")
             if verdict.get("timing_sentence"):
                 st.caption(f"Timing Sentence: *\"{verdict.get('timing_sentence')}\"*")
         else:

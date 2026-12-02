@@ -18,7 +18,7 @@ import pandas as pd
 import requests
 import streamlit as st
 
-from robo import DATA, ROOT, decision_audit, scout_queue, season, sleeper_read, ui, ui_player_card
+from robo import DATA, ROOT, decision_audit, scout, scout_queue, season, sleeper_read, ui, ui_player_card
 
 st.title("🤖 AI & Scout Center")
 ui.gate_banner(st)
@@ -355,7 +355,7 @@ with ai_tabs[1]:
         if not path.is_file():
             return [], {}
         try:
-            d = json.loads(path.read_text(encoding="utf-8"))
+            d = scout.load_verdicts()
             players = sleeper_read.players()
             v_dict = d.get("verdicts") or {}
 
