@@ -3705,5 +3705,47 @@
    ],
    "legal": true
   }
+ },
+ {
+  "id": 128,
+  "ts": "2026-12-02T08:33:37+00:00",
+  "kind": "waiver",
+  "title": "Waivers settled",
+  "decision": "Claimed Cincinnati Bengals for $0, dropping Cleveland Browns. Unsuccessful: San Francisco 49ers ($0, failed), Arizona Cardinals ($0, failed).",
+  "rationale": "Sleeper confirmed the outcomes; claim targets and bids stayed private while the portfolio was pending.",
+  "status": "final",
+  "data": {
+   "publication_key": "waiver-settlement:13:1796168030494104600",
+   "week": 13,
+   "claims": [
+    {
+     "transaction_id": "1433636275583209475",
+     "status": "completed",
+     "add": "Cincinnati Bengals",
+     "drop": "Cleveland Browns",
+     "bid": 0,
+     "gain": 4.59,
+     "source": "newswatch"
+    },
+    {
+     "transaction_id": "1433636277839745024",
+     "status": "failed",
+     "add": "San Francisco 49ers",
+     "drop": "Cleveland Browns",
+     "bid": 0,
+     "gain": 3.56,
+     "source": "newswatch"
+    },
+    {
+     "transaction_id": "1433636280104681472",
+     "status": "failed",
+     "add": "Arizona Cardinals",
+     "drop": "Cleveland Browns",
+     "bid": 0,
+     "gain": 2.75,
+     "source": "newswatch"
+    }
+   ]
+  }
  }
 ]
