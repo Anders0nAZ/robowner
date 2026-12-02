@@ -3679,5 +3679,31 @@
    "source": "Roboner NFL model, 440 players, 0.0h old, anchored on proj_2026_wk13_20261201T053309Z.json (per-game anchors, newest of 1; pre-game for every game, 461 players with a game)",
    "modelled": 14
   }
+ },
+ {
+  "id": 127,
+  "ts": "2026-12-02T08:33:32+00:00",
+  "kind": "ir",
+  "title": "Roster unblocked",
+  "decision": "Activated Brock Purdy and parked Antonio Williams (Doubtful, bench) in his reserve slot.",
+  "rationale": "Brock Purdy (Questionable) on IR without an IR-eligible designation. Sleeper refuses every roster and lineup change while a man sits on reserve without an IR-eligible designation, so this is resolved before anything else runs.",
+  "status": "final",
+  "data": {
+   "steps": [
+    {
+     "action": "swap",
+     "activate": "8183",
+     "park": "13301",
+     "starter": false,
+     "reserve": [
+      "12487",
+      "5927",
+      "13301"
+     ],
+     "landed": true
+    }
+   ],
+   "legal": true
+  }
  }
 ]
