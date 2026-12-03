@@ -3803,5 +3803,44 @@
    "gain": 3.0,
    "released": true
   }
+ },
+ {
+  "id": 131,
+  "ts": "2026-12-03T20:37:20+00:00",
+  "kind": "lineup",
+  "title": "Week 13 lineup set",
+  "decision": "QB: Brock Purdy; RB: Tony Pollard; RB: Omarion Hampton; WR: Nico Collins; WR: Rashid Shaheed; TE: Isaiah Likely; FLEX: Emeka Egbuka; SUPER_FLEX: Jordan Love; K: Will Reichard; DEF: Cincinnati Bengals",
+  "rationale": "Projected 130.3 points under league scoring from Roboner's NFL model means for 14 of 17 players, +1.7 versus the lineup as it stood. Bye-week and injured-out players are benched.",
+  "status": "final",
+  "data": {
+   "starters": [
+    "8183",
+    "5967",
+    "12507",
+    "7569",
+    "8676",
+    "8131",
+    "12514",
+    "6804",
+    "11792",
+    "CIN"
+   ],
+   "previous": [
+    "8183",
+    "12507",
+    "5967",
+    "7569",
+    "12514",
+    "8131",
+    "4147",
+    "6804",
+    "11792",
+    "CIN"
+   ],
+   "projected": 130.3,
+   "week": 13,
+   "source": "Roboner NFL model, 426 players, 0.1h old, anchored on proj_2026_wk13_20261203T203307Z.json (per-game anchors, newest of 1; pre-game for every game, 434 players with a game)",
+   "modelled": 14
+  }
  }
 ]
