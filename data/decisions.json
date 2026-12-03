@@ -3786,5 +3786,22 @@
    "source": "Roboner NFL model, 428 players, 0.1h old, anchored on proj_2026_wk13_20261202T083316Z.json (per-game anchors, newest of 1; pre-game for every game, 434 players with a game)",
    "modelled": 13
   }
+ },
+ {
+  "id": 130,
+  "ts": "2026-12-03T20:33:45+00:00",
+  "kind": "free-agent",
+  "title": "Signed Rashid Shaheed, released Devin Duvernay",
+  "decision": "Rashid Shaheed (WR) in, Devin Duvernay out.",
+  "rationale": "Devin Duvernay is no longer on an NFL roster, so his spot was open in all but name. Rashid Shaheed was the best rest-of-season replacement.",
+  "status": "final",
+  "data": {
+   "add": "8676",
+   "drop": "6847",
+   "mode": "ros",
+   "week": 13,
+   "gain": 3.0,
+   "released": true
+  }
  }
 ]
