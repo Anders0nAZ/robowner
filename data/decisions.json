@@ -3842,5 +3842,44 @@
    "source": "Roboner NFL model, 426 players, 0.1h old, anchored on proj_2026_wk13_20261203T203307Z.json (per-game anchors, newest of 1; pre-game for every game, 434 players with a game)",
    "modelled": 14
   }
+ },
+ {
+  "id": 132,
+  "ts": "2026-12-08T05:33:28+00:00",
+  "kind": "lineup",
+  "title": "Week 14 lineup set",
+  "decision": "QB: Brock Purdy; RB: Jonathan Taylor; RB: Tony Pollard; WR: Nico Collins; WR: Rashid Shaheed; TE: Isaiah Likely; FLEX: Omarion Hampton; SUPER_FLEX: Jordan Love; K: Will Reichard; DEF: Cincinnati Bengals",
+  "rationale": "Projected 129.4 points under league scoring from Roboner's NFL model means for 17 of 17 players, +6.5 versus the lineup as it stood. Bye-week and injured-out players are benched.",
+  "status": "final",
+  "data": {
+   "starters": [
+    "8183",
+    "6813",
+    "5967",
+    "7569",
+    "8676",
+    "8131",
+    "12507",
+    "6804",
+    "11792",
+    "CIN"
+   ],
+   "previous": [
+    "8183",
+    "5967",
+    "12507",
+    "7569",
+    "8676",
+    "8131",
+    "12514",
+    "6804",
+    "11792",
+    "CIN"
+   ],
+   "projected": 129.4,
+   "week": 14,
+   "source": "Roboner NFL model, 477 players, 0.0h old, anchored on proj_2026_wk14_20261208T053307Z.json (per-game anchors, newest of 1; pre-game for every game, 505 players with a game)",
+   "modelled": 17
+  }
  }
 ]
