@@ -3881,5 +3881,65 @@
    "source": "Roboner NFL model, 477 players, 0.0h old, anchored on proj_2026_wk14_20261208T053307Z.json (per-game anchors, newest of 1; pre-game for every game, 505 players with a game)",
    "modelled": 17
   }
+ },
+ {
+  "id": 133,
+  "ts": "2026-12-09T08:34:17+00:00",
+  "kind": "waiver",
+  "title": "Waivers settled",
+  "decision": "Claimed Jacksonville Jaguars for $0, dropping Cincinnati Bengals. Unsuccessful: Chicago Bears ($0, failed), Cleveland Browns ($0, failed), Atlanta Falcons ($0, failed), New England Patriots ($0, failed).",
+  "rationale": "Sleeper confirmed the outcomes; claim targets and bids stayed private while the portfolio was pending.",
+  "status": "final",
+  "data": {
+   "publication_key": "waiver-settlement:14:1796713440902475200",
+   "week": 14,
+   "claims": [
+    {
+     "transaction_id": "1435923889040408576",
+     "status": "failed",
+     "add": "Chicago Bears",
+     "drop": "Cincinnati Bengals",
+     "bid": 0,
+     "gain": 5.58,
+     "source": "newswatch"
+    },
+    {
+     "transaction_id": "1435923891099799552",
+     "status": "failed",
+     "add": "Cleveland Browns",
+     "drop": "Cincinnati Bengals",
+     "bid": 0,
+     "gain": 5.57,
+     "source": "newswatch"
+    },
+    {
+     "transaction_id": "1435923893213728768",
+     "status": "completed",
+     "add": "Jacksonville Jaguars",
+     "drop": "Cincinnati Bengals",
+     "bid": 0,
+     "gain": 5.24,
+     "source": "newswatch"
+    },
+    {
+     "transaction_id": "1435923895470297088",
+     "status": "failed",
+     "add": "Atlanta Falcons",
+     "drop": "Cincinnati Bengals",
+     "bid": 0,
+     "gain": 3.45,
+     "source": "newswatch"
+    },
+    {
+     "transaction_id": "1435923897600987136",
+     "status": "failed",
+     "add": "New England Patriots",
+     "drop": "Cincinnati Bengals",
+     "bid": 0,
+     "gain": 2.0,
+     "source": "newswatch"
+    }
+   ]
+  }
  }
 ]
