@@ -3941,5 +3941,44 @@
     }
    ]
   }
+ },
+ {
+  "id": 134,
+  "ts": "2026-12-09T08:37:02+00:00",
+  "kind": "lineup",
+  "title": "Week 14 lineup set",
+  "decision": "QB: Brock Purdy; RB: Jonathan Taylor; RB: Tony Pollard; WR: Nico Collins; WR: Rashid Shaheed; TE: Isaiah Likely; FLEX: Omarion Hampton; SUPER_FLEX: Jordan Love; K: Will Reichard; DEF: Jacksonville Jaguars",
+  "rationale": "Projected 137.6 points under league scoring from Roboner's NFL model means for 16 of 17 players, +10.9 versus the lineup as it stood. Bye-week and injured-out players are benched, which the previous lineup was not: it had empty slot.",
+  "status": "final",
+  "data": {
+   "starters": [
+    "8183",
+    "6813",
+    "5967",
+    "7569",
+    "8676",
+    "8131",
+    "12507",
+    "6804",
+    "11792",
+    "JAX"
+   ],
+   "previous": [
+    "8183",
+    "6813",
+    "5967",
+    "7569",
+    "8676",
+    "8131",
+    "12507",
+    "6804",
+    "11792",
+    "0"
+   ],
+   "projected": 137.6,
+   "week": 14,
+   "source": "Roboner NFL model, 470 players, 0.1h old, anchored on proj_2026_wk14_20261209T083317Z.json (per-game anchors, newest of 1; pre-game for every game, 477 players with a game)",
+   "modelled": 16
+  }
  }
 ]
