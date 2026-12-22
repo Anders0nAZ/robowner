@@ -4139,5 +4139,44 @@
    "source": "Roboner NFL model, 486 players, 0.0h old, anchored on proj_2026_wk15_20261219T001410Z.json (per-game anchors, newest of 2; pre-game for every game, 500 players with a game)",
    "modelled": 17
   }
+ },
+ {
+  "id": 140,
+  "ts": "2026-12-22T05:33:32+00:00",
+  "kind": "lineup",
+  "title": "Week 16 lineup set",
+  "decision": "QB: Brock Purdy; RB: Jonathan Taylor; RB: Tony Pollard; WR: Nico Collins; WR: Rashid Shaheed; TE: Isaiah Likely; FLEX: Omarion Hampton; SUPER_FLEX: Jordan Love; K: Will Reichard; DEF: Washington Commanders",
+  "rationale": "Projected 131.0 points under league scoring from Roboner's NFL model means for 17 of 17 players, +0.9 versus the lineup as it stood. Bye-week and injured-out players are benched.",
+  "status": "final",
+  "data": {
+   "starters": [
+    "8183",
+    "6813",
+    "5967",
+    "7569",
+    "8676",
+    "8131",
+    "12507",
+    "6804",
+    "11792",
+    "WAS"
+   ],
+   "previous": [
+    "8183",
+    "6813",
+    "5967",
+    "7569",
+    "12514",
+    "8131",
+    "12507",
+    "6804",
+    "11792",
+    "WAS"
+   ],
+   "projected": 131.0,
+   "week": 16,
+   "source": "Roboner NFL model, 507 players, 0.0h old, anchored on proj_2026_wk16_20261222T053309Z.json (per-game anchors, newest of 1; pre-game for every game, 543 players with a game)",
+   "modelled": 17
+  }
  }
 ]
