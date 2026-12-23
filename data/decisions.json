@@ -4238,5 +4238,44 @@
     }
    ]
   }
+ },
+ {
+  "id": 142,
+  "ts": "2026-12-23T08:36:50+00:00",
+  "kind": "lineup",
+  "title": "Week 16 lineup set",
+  "decision": "QB: Brock Purdy; RB: Tony Pollard; RB: Jonathan Taylor; WR: Nico Collins; WR: Rashid Shaheed; TE: Isaiah Likely; FLEX: Omarion Hampton; SUPER_FLEX: Jordan Love; K: Will Reichard; DEF: Los Angeles Chargers",
+  "rationale": "Projected 136.0 points under league scoring from Roboner's NFL model means for 17 of 17 players, +10.1 versus the lineup as it stood. Bye-week and injured-out players are benched, which the previous lineup was not: it had empty slot.",
+  "status": "final",
+  "data": {
+   "starters": [
+    "8183",
+    "5967",
+    "6813",
+    "7569",
+    "8676",
+    "8131",
+    "12507",
+    "6804",
+    "11792",
+    "LAC"
+   ],
+   "previous": [
+    "8183",
+    "6813",
+    "5967",
+    "7569",
+    "8676",
+    "8131",
+    "12507",
+    "6804",
+    "11792",
+    "0"
+   ],
+   "projected": 136.0,
+   "week": 16,
+   "source": "Roboner NFL model, 498 players, 0.1h old, anchored on proj_2026_wk16_20261223T083323Z.json (per-game anchors, newest of 1; pre-game for every game, 506 players with a game)",
+   "modelled": 17
+  }
  }
 ]
