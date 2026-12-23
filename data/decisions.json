@@ -4178,5 +4178,65 @@
    "source": "Roboner NFL model, 507 players, 0.0h old, anchored on proj_2026_wk16_20261222T053309Z.json (per-game anchors, newest of 1; pre-game for every game, 543 players with a game)",
    "modelled": 17
   }
+ },
+ {
+  "id": 141,
+  "ts": "2026-12-23T08:34:16+00:00",
+  "kind": "waiver",
+  "title": "Waivers settled",
+  "decision": "Claimed Los Angeles Chargers for $0, dropping Washington Commanders. Unsuccessful: Baltimore Ravens ($0, failed), New Orleans Saints ($0, failed), New York Jets ($0, failed), New England Patriots ($0, failed).",
+  "rationale": "Sleeper confirmed the outcomes; claim targets and bids stayed private while the portfolio was pending.",
+  "status": "final",
+  "data": {
+   "publication_key": "waiver-settlement:16:1797970907345710200",
+   "week": 16,
+   "claims": [
+    {
+     "transaction_id": "1441198089191817216",
+     "status": "completed",
+     "add": "Los Angeles Chargers",
+     "drop": "Washington Commanders",
+     "bid": 0,
+     "gain": 4.43,
+     "source": "newswatch"
+    },
+    {
+     "transaction_id": "1441198091674877952",
+     "status": "failed",
+     "add": "Baltimore Ravens",
+     "drop": "Washington Commanders",
+     "bid": 0,
+     "gain": 4.28,
+     "source": "newswatch"
+    },
+    {
+     "transaction_id": "1441198094027870208",
+     "status": "failed",
+     "add": "New Orleans Saints",
+     "drop": "Washington Commanders",
+     "bid": 0,
+     "gain": 4.11,
+     "source": "newswatch"
+    },
+    {
+     "transaction_id": "1441198096238252032",
+     "status": "failed",
+     "add": "New York Jets",
+     "drop": "Washington Commanders",
+     "bid": 0,
+     "gain": 4.11,
+     "source": "newswatch"
+    },
+    {
+     "transaction_id": "1441198098754867200",
+     "status": "failed",
+     "add": "New England Patriots",
+     "drop": "Washington Commanders",
+     "bid": 0,
+     "gain": 2.59,
+     "source": "newswatch"
+    }
+   ]
+  }
  }
 ]
