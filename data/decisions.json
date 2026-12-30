@@ -4277,5 +4277,65 @@
    "source": "Roboner NFL model, 498 players, 0.1h old, anchored on proj_2026_wk16_20261223T083323Z.json (per-game anchors, newest of 1; pre-game for every game, 506 players with a game)",
    "modelled": 17
   }
+ },
+ {
+  "id": 143,
+  "ts": "2026-12-30T08:16:34+00:00",
+  "kind": "waiver",
+  "title": "Waivers settled",
+  "decision": "Claimed Buffalo Bills for $97, dropping Los Angeles Chargers. Unsuccessful: Green Bay Packers ($97, failed), Tennessee Titans ($97, failed), Las Vegas Raiders ($97, failed), New England Patriots ($97, failed).",
+  "rationale": "Sleeper confirmed the outcomes; claim targets and bids stayed private while the portfolio was pending.",
+  "status": "final",
+  "data": {
+   "publication_key": "waiver-settlement:17:1798609314086863800",
+   "week": 17,
+   "claims": [
+    {
+     "transaction_id": "1443875764716965888",
+     "status": "completed",
+     "add": "Buffalo Bills",
+     "drop": "Los Angeles Chargers",
+     "bid": 97,
+     "gain": 5.72,
+     "source": "weekly"
+    },
+    {
+     "transaction_id": "1443875766877061120",
+     "status": "failed",
+     "add": "Green Bay Packers",
+     "drop": "Los Angeles Chargers",
+     "bid": 97,
+     "gain": 4.57,
+     "source": "weekly"
+    },
+    {
+     "transaction_id": "1443875769146171392",
+     "status": "failed",
+     "add": "Tennessee Titans",
+     "drop": "Los Angeles Chargers",
+     "bid": 97,
+     "gain": 3.86,
+     "source": "weekly"
+    },
+    {
+     "transaction_id": "1443875771469791232",
+     "status": "failed",
+     "add": "Las Vegas Raiders",
+     "drop": "Los Angeles Chargers",
+     "bid": 97,
+     "gain": 3.72,
+     "source": "weekly"
+    },
+    {
+     "transaction_id": "1443875773646671872",
+     "status": "failed",
+     "add": "New England Patriots",
+     "drop": "Los Angeles Chargers",
+     "bid": 97,
+     "gain": 3.59,
+     "source": "weekly"
+    }
+   ]
+  }
  }
 ]
