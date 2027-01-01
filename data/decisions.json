@@ -4376,5 +4376,44 @@
    "source": "Roboner NFL model, 497 players, 3.3h old, anchored on proj_2026_wk17_20261230T045610Z.json (per-game anchors, newest of 1; pre-game for every game, 506 players with a game)",
    "modelled": 16
   }
+ },
+ {
+  "id": 145,
+  "ts": "2027-01-01T01:05:30+00:00",
+  "kind": "lineup",
+  "title": "Week 17 lineup set",
+  "decision": "QB: Jordan Love; RB: Tony Pollard; RB: Kaelon Black; WR: Nico Collins; WR: Antonio Williams; TE: Isaiah Likely; FLEX: Jonathan Taylor; SUPER_FLEX: Brock Purdy; K: Will Reichard; DEF: Buffalo Bills",
+  "rationale": "Projected 137.4 points under league scoring from Roboner's NFL model means for 16 of 17 players, +3.3 versus the lineup as it stood. Bye-week and injured-out players are benched.",
+  "status": "final",
+  "data": {
+   "starters": [
+    "6804",
+    "5967",
+    "13414",
+    "7569",
+    "13301",
+    "8131",
+    "6813",
+    "8183",
+    "11792",
+    "BUF"
+   ],
+   "previous": [
+    "8183",
+    "5967",
+    "6813",
+    "7569",
+    "13301",
+    "8131",
+    "12507",
+    "6804",
+    "11792",
+    "BUF"
+   ],
+   "projected": 137.4,
+   "week": 17,
+   "source": "Roboner NFL model, 491 players, 0.0h old, anchored on proj_2026_wk17_20270101T010507Z.json (per-game anchors, newest of 1; pre-game for every game, 501 players with a game)",
+   "modelled": 16
+  }
  }
 ]
